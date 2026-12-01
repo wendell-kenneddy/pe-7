@@ -1,0 +1,298 @@
+{
+  "total_observacoes": 100,
+  "total_blocos": 50,
+  "total_exclusoes": 0,
+  "sessoes": {
+    "tempo": {
+      "observacoes": 50,
+      "principal": 30,
+      "robustez": 20,
+      "blocos": 25,
+      "warmups": 0,
+      "exclusoes": 0,
+      "seed_ordem": 7,
+      "blocos_AB": 13,
+      "blocos_BA": 12,
+      "primeiro_timestamp": "2026-12-01T12:45:51.829020",
+      "ultimo_timestamp": "2026-12-01T12:46:47.806521",
+      "intervalo_minimo_entre_registros_s": 1.034331,
+      "intervalos_menores_que_1s": 0,
+      "ocorrencias_registradas": [],
+      "cronograma_confere": true,
+      "checksums_registrados_consistentes": true
+    },
+    "memoria": {
+      "observacoes": 50,
+      "principal": 30,
+      "robustez": 20,
+      "blocos": 25,
+      "warmups": 0,
+      "exclusoes": 0,
+      "seed_ordem": 8,
+      "blocos_AB": 13,
+      "blocos_BA": 12,
+      "primeiro_timestamp": "2026-12-01T15:26:43.251180",
+      "ultimo_timestamp": "2026-12-01T15:28:30.791754",
+      "intervalo_minimo_entre_registros_s": 1.089801,
+      "intervalos_menores_que_1s": 0,
+      "ocorrencias_registradas": [],
+      "cronograma_confere": true,
+      "checksums_registrados_consistentes": true,
+      "base_min_bytes": 0,
+      "base_max_bytes": 0,
+      "pico_incremental_validado": true,
+      "checksum_por_chamada": true
+    }
+  },
+  "ambiente_registrado": {
+    "timestamp_coleta": "2026-12-01T12:48:59.914600",
+    "sistema_operacional": "Windows-11-10.0.26300-SP0",
+    "os_name": "nt",
+    "processador": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "arquitetura": "AMD64",
+    "nucleos_logicos": 12,
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "python_implementation": "CPython",
+    "c_long_bits": 32,
+    "int_info": {
+      "bits_per_digit": 30,
+      "sizeof_digit": 4
+    },
+    "git_commit": "nao_versionado"
+  },
+  "ambiente_memoria_revisada": {
+    "timestamp_coleta": "2026-12-01T15:26:38.703088",
+    "sistema_operacional": "Windows-11-10.0.26300-SP0",
+    "os_name": "nt",
+    "processador": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "arquitetura": "AMD64",
+    "nucleos_logicos": 12,
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "python_implementation": "CPython",
+    "c_long_bits": 32,
+    "int_info": {
+      "bits_per_digit": 30,
+      "sizeof_digit": 4
+    },
+    "git_commit": "nao_versionado",
+    "sha256_experimento": "cf1a2943629a4aa79dc108e1d7a67c50ecc4817abf67ef9b9c942a7b7acfbe51",
+    "revisao_memoria": "2-incremental"
+  },
+  "validacao_memoria": {
+    "status": "aprovado",
+    "revisao": "2-incremental",
+    "sha256_experimento": "cf1a2943629a4aa79dc108e1d7a67c50ecc4817abf67ef9b9c942a7b7acfbe51",
+    "ambiente": {
+      "timestamp_coleta": "2026-12-01T15:25:04.417028",
+      "sistema_operacional": "Windows-11-10.0.26300-SP0",
+      "os_name": "nt",
+      "processador": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+      "arquitetura": "AMD64",
+      "nucleos_logicos": 12,
+      "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "python_implementation": "CPython",
+      "c_long_bits": 32,
+      "int_info": {
+        "bits_per_digit": 30,
+        "sizeof_digit": 4
+      },
+      "git_commit": "nao_versionado",
+      "sha256_experimento": "cf1a2943629a4aa79dc108e1d7a67c50ecc4817abf67ef9b9c942a7b7acfbe51",
+      "revisao_memoria": "2-incremental"
+    },
+    "registros": [
+      {
+        "controle": "sem_operacao",
+        "repeticao": 1,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 56,
+        "pico_mem_bytes": 56
+      },
+      {
+        "controle": "sem_operacao",
+        "repeticao": 2,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 56,
+        "pico_mem_bytes": 56
+      },
+      {
+        "controle": "sem_operacao",
+        "repeticao": 3,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 56,
+        "pico_mem_bytes": 56
+      },
+      {
+        "controle": "alocacao_conhecida_64KiB",
+        "repeticao": 1,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 65697,
+        "pico_mem_bytes": 65697
+      },
+      {
+        "controle": "alocacao_conhecida_64KiB",
+        "repeticao": 2,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 65697,
+        "pico_mem_bytes": 65697
+      },
+      {
+        "controle": "alocacao_conhecida_64KiB",
+        "repeticao": 3,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 65697,
+        "pico_mem_bytes": 65697
+      },
+      {
+        "controle": "A-C1",
+        "repeticao": 1,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 40416,
+        "pico_mem_bytes": 40416
+      },
+      {
+        "controle": "A-C1",
+        "repeticao": 2,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 40416,
+        "pico_mem_bytes": 40416
+      },
+      {
+        "controle": "A-C1",
+        "repeticao": 3,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 40416,
+        "pico_mem_bytes": 40416
+      },
+      {
+        "controle": "B-C1",
+        "repeticao": 1,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 496,
+        "pico_mem_bytes": 496
+      },
+      {
+        "controle": "B-C1",
+        "repeticao": 2,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 496,
+        "pico_mem_bytes": 496
+      },
+      {
+        "controle": "B-C1",
+        "repeticao": 3,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 496,
+        "pico_mem_bytes": 496
+      },
+      {
+        "controle": "A-C2",
+        "repeticao": 1,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 40508,
+        "pico_mem_bytes": 40508
+      },
+      {
+        "controle": "A-C2",
+        "repeticao": 2,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 40508,
+        "pico_mem_bytes": 40508
+      },
+      {
+        "controle": "A-C2",
+        "repeticao": 3,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 40508,
+        "pico_mem_bytes": 40508
+      },
+      {
+        "controle": "B-C2",
+        "repeticao": 1,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 604,
+        "pico_mem_bytes": 604
+      },
+      {
+        "controle": "B-C2",
+        "repeticao": 2,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 604,
+        "pico_mem_bytes": 604
+      },
+      {
+        "controle": "B-C2",
+        "repeticao": 3,
+        "memoria_base_bytes": 0,
+        "memoria_pico_bytes": 604,
+        "pico_mem_bytes": 604
+      }
+    ],
+    "nota": "Controle sem operação estima overhead; não é subtraído dos tratamentos."
+  },
+  "memoria_anterior_preservada": {
+    "observacoes": 50,
+    "principal": 30,
+    "robustez": 20,
+    "blocos": 25,
+    "warmups": 0,
+    "exclusoes": 0,
+    "seed_ordem": 8,
+    "blocos_AB": 13,
+    "blocos_BA": 12,
+    "primeiro_timestamp": "2026-12-01T12:49:04.692931",
+    "ultimo_timestamp": "2026-12-01T12:50:52.562574",
+    "intervalo_minimo_entre_registros_s": 1.093115,
+    "intervalos_menores_que_1s": 0,
+    "ocorrencias_registradas": [],
+    "cronograma_confere": true,
+    "checksums_registrados_consistentes": true
+  },
+  "nota_coleta": "50 tempos originais + 50 novas memórias. A memória anterior não integra a análise principal.",
+  "divergencia_ordem_documental": {
+    "documentados": [
+      "P-N1-C1-R4",
+      "P-N2-C1-R4",
+      "R-N2-C1-R3",
+      "P-N3-C1-R1",
+      "P-N3-C1-R2",
+      "P-N3-C1-R4",
+      "P-N1-C1-R5",
+      "R-N2-C2-R5",
+      "P-N2-C1-R1",
+      "P-N3-C1-R3"
+    ],
+    "executados": [
+      "P-N3-C1-R4",
+      "R-N2-C1-R5",
+      "P-N2-C1-R1",
+      "R-N2-C2-R3",
+      "R-N2-C2-R4",
+      "R-N2-C1-R2",
+      "P-N2-C1-R3",
+      "R-N2-C2-R5",
+      "P-N2-C1-R5",
+      "P-N2-C1-R2"
+    ],
+    "posicoes_divergentes": 9,
+    "nota": "Causa e data não documentadas; não implica mudança durante a coleta."
+  },
+  "sha256_entradas": {
+    "anterior/tempo_bruto.csv": "e99c30efba20e47d2bc855a7a480a644f1baf87caf42807f719d5be96c389aae",
+    "anterior/memoria_bruta.csv": "f81b22b0f90323670ffff6940c9a9a00e4314bec46a7628809a5baeead437530",
+    "anterior/cronograma_tempo.json": "e472214ac3a655abcf75329131ba421b10a93ad5ae32039c171b475cd072ab38",
+    "anterior/cronograma_memoria.json": "3ab24a093b103c04a14e780839e7db104f1b29ed4de2c24b9203ba3f97dd898d",
+    "anterior/ambiente.json": "efebd14390d61df59a0b2a2d8d069acba0d7f01c41dfb1f59e764bd713f96bdf",
+    "memoria_revisada/memoria_bruta.csv": "5c8681d7452a9f61546934c944a62b1190cfe6907ec336f86cf5f3ebac6ecd8e",
+    "memoria_revisada/cronograma_memoria.json": "3ab24a093b103c04a14e780839e7db104f1b29ed4de2c24b9203ba3f97dd898d",
+    "memoria_revisada/ambiente.json": "b390295800d576123f4c14a28cd59d1e104f6c7ff48a7647fe906fec1526ab39",
+    "memoria_revisada/validacao_memoria.json": "fac472263b09acc1df37b11e5c974239cf6c202cbdd2d18782f04111586035ef"
+  },
+  "ambiente_analise": {
+    "python": "3.12.16",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2"
+  },
+  "nota_checksum": "Tempo original: checksum esperado. Memória revisada: código registra o resultado de cada chamada e verifica sua equivalência após encerrar o rastreamento."
+}

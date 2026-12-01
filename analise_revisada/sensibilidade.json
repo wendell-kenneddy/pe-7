@@ -1,0 +1,32 @@
+{
+  "tempo": {
+    "tipo_medicao": "tempo",
+    "cenario": "P-N3",
+    "tratamento": "B",
+    "bloco": "P-N3-C1-R4",
+    "unidade": "ms",
+    "primeira_observacao": 302.4755,
+    "mediana_com": 302.7259,
+    "mediana_sem": 308.82775000000004,
+    "variacao_pct": 2.0156352660938515,
+    "definicao_razao": "B/A",
+    "razao_mediana_com_todos_blocos": 0.9039889014046286,
+    "razao_mediana_sem_primeiro_bloco": 0.8882326738860289,
+    "nota": "Análise complementar; nenhuma observação excluída da análise principal."
+  },
+  "memoria": {
+    "tipo_medicao": "memoria",
+    "cenario": "R-C1",
+    "tratamento": "B",
+    "bloco": "R-N2-C1-R4",
+    "unidade": "bytes",
+    "primeira_observacao": 568.0,
+    "mediana_com": 568.0,
+    "mediana_sem": 568.0,
+    "variacao_pct": 0.0,
+    "definicao_razao": "A/B",
+    "razao_mediana_com_todos_blocos": 71211.95774647887,
+    "razao_mediana_sem_primeiro_bloco": 71211.95774647887,
+    "nota": "Análise complementar; nenhuma observação excluída da análise principal."
+  }
+}

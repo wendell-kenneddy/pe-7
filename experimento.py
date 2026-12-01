@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Experimento: List comprehension vs. Generator expression (Grupo 7)
-Implementação fiel ao Protocolo Experimental Revisado (CPython 3.12+).
+Revisão 2: instrumentação incremental auditável (CPython 3.12.10).
 
 Modos de execução:
   1) Piloto completo (aquecimento + amostra de 2 repetições):
@@ -11,7 +11,8 @@ Modos de execução:
      python experimento.py --modo tempo [--warmup]
 
   3) Coleta oficial - Fase de Memória (processo dedicado):
-     python experimento.py --modo memoria [--warmup]
+     python experimento.py --modo validar-memoria --saida diagnostico_memoria
+     python experimento.py --modo memoria --saida resultados_memoria_revisada --validacao diagnostico_memoria/validacao_memoria.json --ambiente-original resultados_oficiais/ambiente.json
 
 Obs.: Use --sem-pausa apenas para testes rápidos de sintaxe (nunca na coleta válida).
 """
@@ -21,6 +22,8 @@ import csv
 import ctypes
 import datetime as dt
 import gc
+import hashlib
+import shutil
 import json
 import os
 import platform
@@ -54,6 +57,7 @@ REPETICOES_PILOTO_BLOCOS = 2
 EXECUCOES_PILOTO_AQUECIMENTO = 10
 PAUSA_ENTRE_OBSERVACOES_S = 1.0
 
+REVISAO_MEMORIA = "2-incremental"
 COLUNAS_CSV = [
     "run_id",
     "fase",
@@ -69,6 +73,8 @@ COLUNAS_CSV = [
     "aquecimento",
     "tempo_ns",
     "pico_mem_bytes",
+    "memoria_base_bytes",
+    "memoria_pico_bytes",
     "checksum",
     "seed_dados",
     "timestamp",
@@ -131,9 +137,8 @@ def obter_commit_git() -> str:
         return "nao_versionado"
 
 
-def registrar_ambiente(pasta_saida: Path) -> Dict[str, object]:
-    """Grava metadados do ambiente de execução em ambiente.json."""
-    info = {
+def ambiente_atual() -> Dict[str, object]:
+    return {
         "timestamp_coleta": dt.datetime.now().isoformat(),
         "sistema_operacional": platform.platform(),
         "os_name": os.name,
@@ -148,10 +153,17 @@ def registrar_ambiente(pasta_saida: Path) -> Dict[str, object]:
             "sizeof_digit": sys.int_info.sizeof_digit,
         },
         "git_commit": obter_commit_git(),
+        "sha256_experimento": hash_codigo(),
+        "revisao_memoria": REVISAO_MEMORIA,
     }
 
+def hash_codigo() -> str:
+    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+
+def registrar_ambiente(pasta_saida: Path) -> Dict[str, object]:
+    info = ambiente_atual()
     caminho = pasta_saida / "ambiente.json"
-    with caminho.open("w", encoding="utf-8") as f:
+    with caminho.open("x", encoding="utf-8") as f:
         json.dump(info, f, indent=2, ensure_ascii=False)
 
     return info
@@ -273,15 +285,72 @@ def medir_tempo(func: Callable[[List[int]], object], dados: List[int]) -> int:
     return t1 - t0
 
 
-def medir_memoria(func: Callable[[List[int]], object], dados: List[int]) -> int:
-    """Mede o pico de memória adicional alocada pelo Python em bytes."""
+def medir_memoria(func: Callable[[List[int]], object], dados: List[int]) -> Tuple[int, int, int, object]:
+    """Retorna base, pico rastreado, pico incremental e resultado da função.
+
+    O workload já existe antes de start(). O pico inclui pequeno overhead
+    da instrumentação; não é RSS, nem soma de todas as alocações.
+    """
+    if tracemalloc.is_tracing():
+        raise RuntimeError("Rastreamento externo ativo; desative PYTHONTRACEMALLOC/-X tracemalloc.")
     gc.collect()
     tracemalloc.start()
-    tracemalloc.reset_peak()
-    _ = func(dados)
-    _, peak = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
-    return peak
+    try:
+        base = tracemalloc.get_traced_memory()[0]
+        tracemalloc.reset_peak()
+        resultado = func(dados)
+        pico = tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
+    incremental = pico - base
+    if incremental < 0:
+        raise RuntimeError("Pico inferior à linha de base.")
+    return base, pico, incremental, resultado
+
+
+def validar_instrumentacao(pasta_saida: Path, ambiente: dict) -> None:
+    """Controles técnicos, não observações oficiais. Nenhuma correção ad hoc."""
+    registros = []
+    dados = list(range(1000))
+    controles = [("sem_operacao", lambda d: None),
+                 ("alocacao_conhecida_64KiB", lambda d: bytearray(65536))]
+    for (trat, cond), func in FUNCOES_TRATAMENTO.items():
+        controles.append((f"{trat}-{cond}", func))
+    esperado_c1 = sum(x*x for x in dados)
+    esperado_c2 = (esperado_c1, (len(dados)-1)**2, 0)
+    for nome, func in controles:
+        for rep in range(1, 4):
+            base, pico, inc, resultado = medir_memoria(func, dados)
+            if nome == "alocacao_conhecida_64KiB":
+                if len(resultado) != 65536 or inc < 65536:
+                    raise RuntimeError("Controle de alocação conhecida falhou.")
+            elif nome.endswith("C1") or nome.endswith("C2"):
+                esperado = esperado_c1 if nome.endswith("C1") else esperado_c2
+                if resultado != esperado:
+                    raise RuntimeError(f"Controle funcional falhou: {nome}.")
+            registros.append(dict(controle=nome, repeticao=rep, memoria_base_bytes=base,
+                                  memoria_pico_bytes=pico, pico_mem_bytes=inc))
+    documento = dict(status="aprovado", revisao=REVISAO_MEMORIA,
+                     sha256_experimento=hash_codigo(), ambiente=ambiente,
+                     registros=registros,
+                     nota="Controle sem operação estima overhead; não é subtraído dos tratamentos.")
+    with (pasta_saida / "validacao_memoria.json").open("x", encoding="utf-8") as f:
+        json.dump(documento, f, indent=2, ensure_ascii=False)
+    print("Validação técnica aprovada. Confira os registros e preserve o JSON antes da coleta.")
+
+
+CHAVES_AMBIENTE = ("sistema_operacional", "os_name", "processador", "arquitetura",
+                   "nucleos_logicos", "python_version", "python_implementation", "c_long_bits", "int_info")
+
+
+def conferir_validacao(caminho: Path, ambiente: dict) -> None:
+    doc = json.loads(caminho.read_text(encoding="utf-8"))
+    if doc.get("status") != "aprovado" or doc.get("revisao") != REVISAO_MEMORIA or doc.get("sha256_experimento") != hash_codigo():
+        raise RuntimeError("Validação ausente, incompatível ou anterior à versão atual do código.")
+    if any(doc["ambiente"].get(k) != ambiente.get(k) for k in CHAVES_AMBIENTE):
+        raise RuntimeError("Ambiente da validação diverge do ambiente atual.")
+    if platform.python_implementation() != "CPython" or platform.python_version() != "3.12.10":
+        raise RuntimeError("A coleta oficial exige CPython 3.12.10, como no protocolo.")
 
 
 def executar_sessao_medicao(
@@ -325,7 +394,7 @@ def executar_sessao_medicao(
     fila.extend(cronograma)
     total = len(fila)
 
-    with arquivo_csv.open("w", newline="", encoding="utf-8") as f:
+    with arquivo_csv.open("x", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=COLUNAS_CSV)
         writer.writeheader()
         f.flush()
@@ -339,11 +408,18 @@ def executar_sessao_medicao(
 
             tempo_ns: Optional[int] = None
             pico_mem: Optional[int] = None
+            base_mem = pico_rastreado = None
+            checksum = checksums[(nivel, condicao)]
+            ocorrencia = ""
 
             if tipo_medicao == "tempo":
                 tempo_ns = medir_tempo(func, dados)
             elif tipo_medicao == "memoria":
-                pico_mem = medir_memoria(func, dados)
+                base_mem, pico_rastreado, pico_mem, resultado = medir_memoria(func, dados)
+                checksum = str(resultado)  # validação fora da janela de rastreamento
+                if checksum != checksums[(nivel, condicao)]:
+                    ocorrencia = "Divergência funcional na chamada medida"
+                del resultado
             else:
                 raise ValueError(f"Tipo de medição inválido: {tipo_medicao}")
 
@@ -362,20 +438,24 @@ def executar_sessao_medicao(
                 "aquecimento": item["aquecimento"],
                 "tempo_ns": tempo_ns if tempo_ns is not None else "",
                 "pico_mem_bytes": pico_mem if pico_mem is not None else "",
-                "checksum": checksums[(nivel, condicao)],
+                "memoria_base_bytes": base_mem if base_mem is not None else "",
+                "memoria_pico_bytes": pico_rastreado if pico_rastreado is not None else "",
+                "checksum": checksum,
                 "seed_dados": SEED_DADOS,
                 "timestamp": dt.datetime.now().isoformat(),
                 "python_version": py_ver,
-                "observacoes": "",
+                "observacoes": ocorrencia,
             }
 
             writer.writerow(registro)
             f.flush()
+            if ocorrencia:
+                raise RuntimeError(f"{ocorrencia}; observação preservada no CSV.")
 
             valor_str = (
                 f"{tempo_ns / 1e6:.3f} ms"
                 if tempo_ns is not None
-                else f"{pico_mem / (1024 * 1024):.4f} MB"
+                else f"{pico_mem / (1024 * 1024):.4f} MiB"
             )
             print(
                 f"[{tipo_medicao.upper()} {run_id:03d}/{total:03d}] "
@@ -404,7 +484,7 @@ def executar_piloto_aquecimento(
     disparos_sistematicos = 0
     resumo_celulas = []
 
-    with arquivo_csv.open("w", newline="", encoding="utf-8") as f:
+    with arquivo_csv.open("x", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["nivel", "n_elementos", "tratamento", "execucao", "tempo_ns"])
 
@@ -472,7 +552,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--modo",
-        choices=["piloto", "tempo", "memoria"],
+        choices=["piloto", "tempo", "memoria", "validar-memoria"],
         required=True,
         help="Modo de execução: 'piloto', 'tempo' (oficial) ou 'memoria' (oficial).",
     )
@@ -492,13 +572,32 @@ def main() -> None:
         action="store_true",
         help="Remove a pausa de 1s entre execuções (apenas para testes de validação).",
     )
+    parser.add_argument("--validacao", type=Path, help="JSON de validação da memória produzido antes da coleta.")
+    parser.add_argument("--ambiente-original", type=Path, help="Metadados da coleta anterior para verificar compatibilidade antes de repetir memória.")
     args = parser.parse_args()
+    if tracemalloc.is_tracing():
+        parser.error("Desative rastreamento externo de memória antes de executar.")
+    if args.modo == "memoria":
+        if not args.validacao or not args.ambiente_original or args.warmup or args.sem_pausa:
+            parser.error("Memória oficial exige --validacao e --ambiente-original, sem --warmup e sem --sem-pausa.")
+        atual = ambiente_atual()
+        conferir_validacao(args.validacao, atual)
+        anterior = json.loads(args.ambiente_original.read_text(encoding="utf-8"))
+        if any(anterior.get(k) != atual.get(k) for k in CHAVES_AMBIENTE):
+            parser.error("Ambiente diverge da coleta anterior. Investigue e documente antes de coletar.")
 
     pasta_saida: Path = args.saida
+    if pasta_saida.exists() and any(pasta_saida.iterdir()):
+        parser.error("Use um diretório de saída novo ou vazio; dados anteriores não serão sobrescritos.")
     pasta_saida.mkdir(parents=True, exist_ok=True)
     pausa_s = 0.0 if args.sem_pausa else PAUSA_ENTRE_OBSERVACOES_S
 
     env_info = registrar_ambiente(pasta_saida)
+    if args.modo == "validar-memoria":
+        validar_instrumentacao(pasta_saida, env_info)
+        return
+    if args.modo == "memoria":
+        shutil.copyfile(args.validacao, pasta_saida / "validacao_memoria.json")
     if env_info["c_long_bits"] == 32:
         print(
             "[AVISO DE PLATAFORMA] C 'long' tem 32 bits neste sistema (Windows). "
@@ -544,7 +643,7 @@ def main() -> None:
         cron_tempo = gerar_cronograma(
             SEED_CRONOGRAMA_TEMPO, repeticoes=REPETICOES_OFICIAIS, incluir_robustez=True
         )
-        with (pasta_saida / "cronograma_tempo.json").open("w", encoding="utf-8") as f:
+        with (pasta_saida / "cronograma_tempo.json").open("x", encoding="utf-8") as f:
             json.dump(cron_tempo, f, indent=2, ensure_ascii=False)
 
         executar_sessao_medicao(
@@ -561,7 +660,7 @@ def main() -> None:
         cron_mem = gerar_cronograma(
             SEED_CRONOGRAMA_MEMORIA, repeticoes=REPETICOES_OFICIAIS, incluir_robustez=True
         )
-        with (pasta_saida / "cronograma_memoria.json").open("w", encoding="utf-8") as f:
+        with (pasta_saida / "cronograma_memoria.json").open("x", encoding="utf-8") as f:
             json.dump(cron_mem, f, indent=2, ensure_ascii=False)
 
         executar_sessao_medicao(

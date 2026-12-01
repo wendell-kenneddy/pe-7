@@ -1,0 +1,18 @@
+{
+  "timestamp_coleta": "2026-12-01T15:26:38.703088",
+  "sistema_operacional": "Windows-11-10.0.26300-SP0",
+  "os_name": "nt",
+  "processador": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "arquitetura": "AMD64",
+  "nucleos_logicos": 12,
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "python_implementation": "CPython",
+  "c_long_bits": 32,
+  "int_info": {
+    "bits_per_digit": 30,
+    "sizeof_digit": 4
+  },
+  "git_commit": "nao_versionado",
+  "sha256_experimento": "cf1a2943629a4aa79dc108e1d7a67c50ecc4817abf67ef9b9c942a7b7acfbe51",
+  "revisao_memoria": "2-incremental"
+}

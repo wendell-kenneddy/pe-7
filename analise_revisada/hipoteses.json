@@ -1,0 +1,78 @@
+{
+  "hipoteses_direcionais": {
+    "H1": {
+      "previsao": "A: crescimento de pico aproximadamente linear; B: pico menor e crescimento inferior.",
+      "pico_A_por_elemento_bytes": {
+        "P-N1": 40.01128,
+        "P-N2": 40.448392,
+        "P-N3": 40.789168
+      },
+      "picos_A_medianos_bytes": {
+        "P-N1": 4001128.0,
+        "P-N2": 40448392.0,
+        "P-N3": 203945840.0
+      },
+      "picos_B_medianos_bytes": {
+        "P-N1": 568.0,
+        "P-N2": 568.0,
+        "P-N3": 576.0
+      },
+      "B_menor_em_todos_os_niveis": true,
+      "crescimento_A_N3_N1": 50.97208587178416,
+      "crescimento_B_N3_N1": 1.0140845070422535
+    },
+    "H2": {
+      "previsao": "Em C1, a economia de memória pode coexistir com desempenho temporal competitivo; não há previsão de vencedor universal.",
+      "razoes_B_A": {
+        "P-N1": 1.1392656835164048,
+        "P-N2": 0.9095200778963312,
+        "P-N3": 0.9039889014046286
+      },
+      "variacao_pct": {
+        "P-N1": 13.926568351640478,
+        "P-N2": -9.047992210366884,
+        "P-N3": -9.601109859537138
+      },
+      "nota": "Interpretar magnitudes e dispersão; competitividade é descritiva, não teste de equivalência."
+    },
+    "H3": {
+      "previsao": "Em C2, recomputação tende a elevar o custo temporal relativo de B, preservando menor pico de memória.",
+      "razao_C1": 0.9097578061433903,
+      "razao_C2": 1.968229219679655,
+      "direcao_observada": true
+    }
+  },
+  "referencias_operacionais_pos_piloto": {
+    "H1": {
+      "crescimento_A_N3_N1": 50.97208587178416,
+      "pico_B_min_bytes": 568,
+      "pico_B_max_bytes": 576,
+      "faixa_A": [
+        40,
+        60
+      ],
+      "limite_B_bytes": 1000000,
+      "dentro_da_referencia": true
+    },
+    "H2": {
+      "razoes_medianas_B_A": {
+        "P-N1": 1.1392656835164048,
+        "P-N2": 0.9095200778963312,
+        "P-N3": 0.9039889014046286
+      },
+      "faixa": [
+        0.7,
+        1.3
+      ],
+      "todos_pares_na_faixa": true,
+      "dentro_da_referencia": true
+    },
+    "H3": {
+      "razao_mediana_B_A_C2": 1.968229219679655,
+      "limiar": 1.5,
+      "pico_B_pct_A_mediana": 0.0015921511890946544,
+      "dentro_da_referencia": true
+    }
+  },
+  "nota": "Hipóteses direcionais reformuladas após feedback; referências calibradas ou mantidas após o piloto, não independentes dele. Análise descritiva, sem teste inferencial de equivalência, causalidade ou complexidade assintótica."
+}
