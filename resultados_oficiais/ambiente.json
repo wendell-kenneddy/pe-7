@@ -1,0 +1,16 @@
+{
+  "timestamp_coleta": "2026-12-01T12:35:24.920061",
+  "sistema_operacional": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "os_name": "posix",
+  "processador": "",
+  "arquitetura": "x86_64",
+  "nucleos_logicos": 12,
+  "python_version": "3.12.10 (main, May 30 2025, 05:37:37) [Clang 20.1.4 ]",
+  "python_implementation": "CPython",
+  "c_long_bits": 64,
+  "int_info": {
+    "bits_per_digit": 30,
+    "sizeof_digit": 4
+  },
+  "git_commit": "nao_versionado"
+}
