@@ -1,13 +1,13 @@
 {
-  "timestamp_coleta": "2026-12-01T12:35:24.920061",
-  "sistema_operacional": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
-  "os_name": "posix",
-  "processador": "",
-  "arquitetura": "x86_64",
+  "timestamp_coleta": "2026-12-01T12:48:59.914600",
+  "sistema_operacional": "Windows-11-10.0.26300-SP0",
+  "os_name": "nt",
+  "processador": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "arquitetura": "AMD64",
   "nucleos_logicos": 12,
-  "python_version": "3.12.10 (main, May 30 2025, 05:37:37) [Clang 20.1.4 ]",
+  "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
   "python_implementation": "CPython",
-  "c_long_bits": 64,
+  "c_long_bits": 32,
   "int_info": {
     "bits_per_digit": 30,
     "sizeof_digit": 4
